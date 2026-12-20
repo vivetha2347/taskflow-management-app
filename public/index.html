@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f8fc"><title>TaskFlow — Manage your work</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="auth-screen" id="authScreen">
+    <div class="auth-card">
+      <div class="brand-mark">✓</div><p class="eyebrow">TASKFLOW WORKSPACE</p>
+      <h1 id="authTitle">Welcome back</h1><p class="muted" id="authSubtitle">Sign in to keep your work moving.</p>
+      <form id="authForm">
+        <label id="nameWrap" class="hidden">Full name<input id="name" autocomplete="name" maxlength="60"></label>
+        <label>Email address<input id="email" type="email" required autocomplete="email" placeholder="you@example.com"></label>
+        <label>Password<input id="password" type="password" required minlength="8" autocomplete="current-password" placeholder="At least 8 characters"></label>
+        <button class="primary full" id="authButton">Sign in</button>
+      </form>
+      <p class="auth-switch" id="authSwitch">New here? <button type="button" class="link-button" id="switchAuth">Create an account</button></p>
+      <p class="notice" id="authMessage" role="alert"></p>
+    </div>
+  </div>
+
+  <main class="app-shell hidden" id="appShell">
+    <aside class="sidebar">
+      <a class="brand" href="#"><span class="brand-mark small">✓</span> taskflow</a>
+      <p class="side-label">WORKSPACE</p>
+      <button class="nav-item active" data-filter="all"><span>▦</span> All tasks <b id="allCount">0</b></button>
+      <button class="nav-item" data-filter="todo"><span>○</span> To do <b id="todoCount">0</b></button>
+      <button class="nav-item" data-filter="in-progress"><span>◷</span> In progress <b id="progressCount">0</b></button>
+      <button class="nav-item" data-filter="completed"><span>✓</span> Completed <b id="doneCount">0</b></button>
+      <div class="sidebar-bottom"><div class="avatar" id="avatar">U</div><div class="profile"><strong id="userName">User</strong><span id="userEmail"></span></div><button class="logout" id="logout" title="Sign out">↗</button></div>
+    </aside>
+    <section class="main-content">
+      <header class="topbar"><div><p class="eyebrow">YOUR WORKSPACE</p><h1>Good work starts here.</h1><p class="muted">Plan clearly. Make progress. Get things done.</p></div><button class="primary" id="addTaskTop">＋ New task</button></header>
+      <section class="stats">
+        <article class="stat-card"><span class="stat-icon blue">▦</span><span class="stat-label">Total tasks</span><strong id="statTotal">0</strong><small>Across your workspace</small></article>
+        <article class="stat-card"><span class="stat-icon amber">◷</span><span class="stat-label">In progress</span><strong id="statProgress">0</strong><small>Work underway</small></article>
+        <article class="stat-card"><span class="stat-icon green">✓</span><span class="stat-label">Completed</span><strong id="statDone">0</strong><small>Nicely done</small></article>
+      </section>
+      <section class="task-section">
+        <div class="section-head"><div><h2 id="listTitle">All tasks</h2><p class="muted">Keep track of every little thing.</p></div><div class="tools"><input id="search" class="search" placeholder="⌕  Search tasks..." aria-label="Search tasks"><select id="sort" aria-label="Sort tasks"><option value="newest">Newest first</option><option value="oldest">Oldest first</option><option value="due">Due date</option></select></div></div>
+        <div class="task-list" id="taskList"></div>
+        <div class="empty hidden" id="emptyState"><div class="empty-icon">✦</div><h3>No tasks here yet</h3><p class="muted">Add a task to get your workspace moving.</p><button class="primary" id="emptyAdd">Create your first task</button></div>
+      </section>
+      <footer>Made to keep your day moving <span>•</span> TaskFlow</footer>
+    </section>
+  </main>
+
+  <dialog id="taskDialog">
+    <form method="dialog" id="taskForm" class="task-form">
+      <div class="dialog-head"><div><p class="eyebrow">TASK DETAILS</p><h2 id="dialogTitle">Create a task</h2></div><button class="close" value="cancel" aria-label="Close">×</button></div>
+      <label>Task title<input id="taskTitle" required maxlength="120" placeholder="e.g. Finish project documentation"></label>
+      <label>Description<textarea id="taskDescription" rows="3" maxlength="1000" placeholder="Add a few details..."></textarea></label>
+      <div class="form-row"><label>Priority<select id="taskPriority"><option value="low">Low</option><option value="medium" selected>Medium</option><option value="high">High</option></select></label><label>Due date<input id="taskDue" type="date"></label></div>
+      <p class="notice" id="taskMessage" role="alert"></p>
+      <div class="dialog-actions"><button class="secondary" value="cancel">Cancel</button><button class="primary" id="saveTask" value="default">Save task</button></div>
+    </form>
+  </dialog>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="/app.js"></script>
+</body></html>
